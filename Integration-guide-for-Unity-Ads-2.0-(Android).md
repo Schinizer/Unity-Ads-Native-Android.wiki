@@ -19,6 +19,8 @@ compile project(':unity-ads') // If you changed your subproject name, use that n
 
 And you are done setting up.
 
+_**Note:** Unfortunately there is no gradle dependency available at the point of time this guide is written. You will have to import this package every time there is an update available_
+
 ## Initialization
 Unity Ads needs to be initialized through the network before it can be used. 
 
