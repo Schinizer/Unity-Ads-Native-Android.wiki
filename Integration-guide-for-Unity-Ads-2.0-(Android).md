@@ -20,7 +20,7 @@ compile project(':unity-ads') // If you changed your subproject name, use that n
 And you are done setting up.
 
 ## Initialization
-Unity Ads needs to be initialized before it can be used. 
+Unity Ads needs to be initialized through the network before it can be used. 
 
 Add the following in the `onCreate()` function in your Activity.
 
