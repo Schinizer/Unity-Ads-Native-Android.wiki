@@ -14,7 +14,7 @@ Navigate to and select the downloaded `.aar` package. You can keep the `Subproje
 
 Add the following to your `app/build.gradle`
 ```
-compile project(':unity-ads') // If you changed your subproject name, use that name instead
+compile project(':unity-ads') // Your Subproject name
 ```
 
 And you are done setting up.
