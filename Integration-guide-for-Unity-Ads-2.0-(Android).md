@@ -12,11 +12,49 @@ Add a new module (File -> New -> New Module...) and select `Import .JAR/.AAR Pac
 
 Navigate to and select the downloaded `.aar` package. You can keep the `Subproject name` as default or change it. Press finish to import the module.
 
-You will need to add the unity-ads package as a dependency to your application.
-
-To do so, add the following to your `app/build.gradle`
+Add the following to your `app/build.gradle`
 ```
 compile project(':unity-ads') // If you changed your subproject name, use that name instead
 ```
 
 And you are done setting up.
+
+## Initialization
+Unity Ads needs to be initialized before it can be used. 
+
+Add the following in the `onCreate()` function in your Activity.
+
+```
+String gameID = ""; // Your GameID from the dashboard
+
+UnityAds.initialize(this, gameID, new IUnityAdsListener() { // this refers to an Activity
+    @Override
+    public void onUnityAdsReady(String s) {
+    }
+
+    @Override
+    public void onUnityAdsStart(String s) {
+    }
+
+    @Override
+    public void onUnityAdsFinish(String s, UnityAds.FinishState finishState) {
+    }
+
+    @Override
+    public void onUnityAdsError(UnityAds.UnityAdsError unityAdsError, String s) {
+    }
+});
+```
+_**Note:** Unity Ads is only initialized once. SDK 2.0 has a more robust network retry logic. So you can safely initialize even without network connectivity. The SDK will request ads when the network becomes available._
+
+Once `onUnityAdsReady()` is called, you are ready to use Unity Ads!
+
+## Usage
+To display an Unity Ads, simply just call
+```
+if (UnityAds.isReady()) {
+    UnityAds.show(this); // this refers to an Activity
+}
+```
+
+See [Unity Ads Android API reference] (https://github.com/Unity-Technologies/unity-ads-android/wiki/sdk_android_api_reference) for more information on the API, e.g. showing ads for different placements
